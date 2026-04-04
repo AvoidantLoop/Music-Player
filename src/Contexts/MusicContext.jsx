@@ -1,6 +1,9 @@
-import { useState } from "react"
+import { createContext, useContext } from "react";
+import { useState } from "react";
 
-const songs =[{ id: 1,
+export const MusicContext = createContext()
+
+export const songs =[{ id: 1,
     title:"Everybody Loves Somebody" ,
     artist: "Dean Martin",
     url:"/songs/Dean Martin - Everybody Loves Somebody (Official Audio).mp3",
@@ -30,9 +33,62 @@ const songs =[{ id: 1,
 
 ]
 
-export const useMusic = ()=>{
 
-    const [allSongs, setAllSongs]= useState(songs)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const MusicProvider = ({children})=>{
+
+
+
+
+
+
+
+
+
+
+
+
+
+        const [allSongs, setAllSongs]= useState(songs)
 
      const [currentTrack, setCurrentTrack]= useState(songs[0])
      const [currentTrackIndex, setCurrentTrackIndex]= useState(0)
@@ -40,6 +96,14 @@ export const useMusic = ()=>{
      const [duration, setDuration] = useState(0)
      const[volume, setVolume] = useState(1)
      const [isPlaying, setIsPlaying] = useState(false)
+
+     const [playlists, setPlaylists]= useState([])
+
+
+
+
+
+
 
      const handlePlaySong =(song, index)=>{
 
@@ -85,21 +149,6 @@ export const useMusic = ()=>{
      }
 
    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     const formatTime = (time) => {
 
         if(isNaN(time) || !time) return "0:00"
@@ -119,13 +168,62 @@ const pause= ()=> setIsPlaying(false);
 
 
 
+const createPlaylist = (name)=>{
+
+    const newPlaylist = {
+
+        id: Date.now(),
+        name,
+        songs: []
+
+    };
+
+    setPlaylists((prev)=> [...prev, newPlaylist])
+
+
+}
 
 
 
 
 
 
-    return {allSongs,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    return <MusicContext.Provider
+    value = {{      allSongs,
          handlePlaySong,
           currentTrack,
            currentTrackIndex, 
@@ -140,10 +238,21 @@ play,
 pause,
 isPlaying,
 volume,
-setVolume}
+setVolume,
+createPlaylist,
+playlists                         }}> {children}  </MusicContext.Provider>
 
+}
 
+export const useMusic = ()=>{
 
+    const contextValue = useContext(MusicContext)
+
+    if(!contextValue){
+        throw new Error ("useMusic needs to be inside MusicProvider")
+    }
+
+    return contextValue
 
 
 }

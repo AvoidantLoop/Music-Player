@@ -1,5 +1,7 @@
-import { useEffect, useRef } from "react"
-import { useMusic } from "../hooks/useMusic"
+import {  useEffect, useRef } from "react"
+import { useMusic } from "../Contexts/MusicContext"
+
+
 
 export const MusicPlayer = ()=>{
 

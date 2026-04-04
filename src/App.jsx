@@ -2,6 +2,8 @@ import { AllSongs } from "./components/AllSongs"
 import { MusicPlayer } from "./components/MusicPlayer"
 import{BrowserRouter, Routes, Route} from "react-router"
 import { Playlists } from "./components/Playlists"
+import { MusicProvider } from "./Contexts/MusicContext"
+import { Navbar } from "./components/Navbar"
 
 
 function App() {
@@ -11,9 +13,11 @@ function App() {
 
     <BrowserRouter>
 
-     <div className="app">
+    <MusicProvider>
 
-    {/* {<Navbar/>} hello */}
+          <div className="app">
+
+       <Navbar/> 
 
       <main className="app-main">  
 
@@ -47,6 +51,19 @@ function App() {
 
     </div>
 
+
+
+
+
+
+
+
+
+
+
+    </MusicProvider>
+
+ 
 
     </BrowserRouter>
 
